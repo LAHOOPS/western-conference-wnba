@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title> WNBA PLAYERS - LA HOOPS </title>
+<title>LA HOOPS — WNBA Jersey Exhibition</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@600&family=Big+Shoulders+Display:wght@900&family=Chakra+Petch:wght@700&family=DM+Serif+Display&family=Inter:wght@500;600&family=Libre+Baskerville:wght@700&family=Rubik:ital,wght@0,900;1,900&family=Saira+Condensed:wght@800&family=Teko:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -172,7 +172,7 @@ body.open .glow{opacity:.32}
 </head>
 <body>
 <section class="view" id="conf">
-  <div class="top"><a class="pill" href="main-wnba.html#players" target="_self">&larr; Back</a><button class="pill" id="swap"></button></div>
+  <div class="top"><a class="pill" href="https://main-page-wnba.lahoops.workers.dev/#players" target="_self">&larr; Back</a><button class="pill" id="swap"></button></div>
   <h1 id="title"></h1>
   <div id="reel"></div>
   <div class="nav"><button class="arrow" id="prev" aria-label="Previous team">&#8249;</button><div id="dots"></div><button class="arrow" id="next" aria-label="Next team">&#8250;</button></div>
@@ -624,6 +624,21 @@ addEventListener('resize',()=>{fit();redraw();});
 if(document.fonts)document.fonts.ready.then(fit);
 addEventListener('hashchange',route);
 route();
+</script>
+<script>
+/* ===== BACK BUTTON ===== */
+(function(){
+  var MAIN='https://main-page-wnba.lahoops.workers.dev/';   // main WNBA page
+  document.querySelector('a.pill').addEventListener('click',function(e){
+    e.preventDefault();
+    if(window.parent!==window){parent.postMessage('lah-back','*');return;}   // opened inside the main page
+    var from=document.referrer.split('#')[0];
+    var sameSite=from.indexOf(location.origin+'/')===0&&from!==location.href.split('#')[0];
+    var to=MAIN||(sameSite?from:'');
+    if(to)location.href=to.split('#')[0]+'#players';
+    else history.back();
+  });
+})();
 </script>
 </body>
 </html>
