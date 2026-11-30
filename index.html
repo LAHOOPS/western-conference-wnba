@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WNBA PLAYERS - LA HOOPS</title>
+<title>WNBA PLAYERS| LA HOOPS</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@600&family=Big+Shoulders+Display:wght@900&family=Chakra+Petch:wght@700&family=DM+Serif+Display&family=Inter:wght@500;600&family=Libre+Baskerville:wght@700&family=Rubik:ital,wght@0,900;1,900&family=Saira+Condensed:wght@800&family=Teko:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -168,9 +168,36 @@ body.open .glow{opacity:.32}
 .vbar .nav{gap:10px}
 #close{position:absolute;top:12px;right:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* shop items take each team's colours (set in THEME below) */
+#team .neon{color:#fff;text-shadow:0 0 5px var(--t5),0 0 14px var(--t5),0 0 32px var(--t5),0 0 64px var(--t5)}
+#team .neon::before,#team .neon::after{background:var(--t5);box-shadow:0 0 6px var(--t5),0 0 16px var(--t5)}
+
+.fly{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#080808;color:#fff;text-align:center;padding:20px;transition:opacity .45s}
+.fly.done{opacity:0;pointer-events:none}
+.fly i{position:relative;width:min(70%,320px);height:44px;overflow:hidden;font-style:normal;border-bottom:2px dashed rgba(255,255,255,.35)}
+.fly i::after{content:"\2708\FE0E";position:absolute;left:-40px;bottom:4px;font-size:30px;line-height:1;animation:fly 1.6s linear infinite}
+.fly b{font:400 clamp(20px,5vw,40px)/1.2 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+@keyframes fly{to{left:100%}}
+/* ---------- phone: 2 rails, accessories kept together ---------- */
+#team.phone .main{flex:0 0 auto;margin:auto 0;padding-bottom:max(56px,11vh)}
+#team.phone #rack{padding:18px 0 14px;gap:20px}
+#team.phone .side-col{justify-content:center;gap:14px;padding:8px 3px}
+#team.phone .side-col .caps,#team.phone .side-col .niche{margin-bottom:0}
 </style>
 </head>
 <body>
+<div class="fly" id="fly" role="status"><i></i><b>Flying you to Western&hellip;</b></div>
+<script>
+/* hide the loading screen once the first jersey is drawn */
+(function(){
+  var start=Date.now(),t=setInterval(function(){
+    var ready=document.querySelector('.view.on .card.mid canvas,.view.on .item canvas');
+    if((ready&&Date.now()-start>1200)||Date.now()-start>20000){
+      clearInterval(t);var f=document.getElementById('fly');f.classList.add('done');setTimeout(function(){f.remove();},500);
+    }
+  },100);
+})();
+</script>
 <section class="view" id="conf">
   <div class="top"><a class="pill" href="https://main-page-wnba.lahoops.workers.dev/#players" target="_self">&larr; Back</a><button class="pill" id="swap"></button></div>
   <h1 id="title"></h1>
@@ -227,25 +254,25 @@ body.open .glow{opacity:.32}
       <circle cx="31" cy="22" r="2.6"/><circle cx="83" cy="22" r="2.6"/><circle cx="135" cy="22" r="2.6"/><circle cx="187" cy="22" r="2.6"/>
       <circle cx="31" cy="70" r="2.6"/><circle cx="83" cy="70" r="2.6"/><circle cx="135" cy="70" r="2.6"/><circle cx="187" cy="70" r="2.6"/>
       <circle cx="31" cy="118" r="2.6"/><circle cx="83" cy="118" r="2.6"/><circle cx="135" cy="118" r="2.6"/><circle cx="187" cy="118" r="2.6"/></g>
-    <use href="#cap" x="8" y="26" width="46" height="31" style="color:#f6b98d"/><use href="#cap" x="60" y="26" width="46" height="31" style="color:#4f93c7"/>
-    <use href="#cap" x="112" y="26" width="46" height="31" style="color:#1b1f26"/><use href="#cap" x="164" y="26" width="46" height="31" style="color:#f2f2f0"/>
-    <use href="#cap" x="8" y="74" width="46" height="31" style="color:#1b1f26"/><use href="#cap" x="60" y="74" width="46" height="31" style="color:#f2f2f0"/>
-    <use href="#cap" x="112" y="74" width="46" height="31" style="color:#f6b98d"/><use href="#cap" x="164" y="74" width="46" height="31" style="color:#4f93c7"/>
-    <use href="#cap" x="8" y="122" width="46" height="31" style="color:#4f93c7"/><use href="#cap" x="60" y="122" width="46" height="31" style="color:#f6b98d"/>
-    <use href="#cap" x="112" y="122" width="46" height="31" style="color:#f2f2f0"/><use href="#cap" x="164" y="122" width="46" height="31" style="color:#1b1f26"/>
+    <use href="#cap" x="8" y="26" width="46" height="31" style="color:var(--t1)"/><use href="#cap" x="60" y="26" width="46" height="31" style="color:var(--t2)"/>
+    <use href="#cap" x="112" y="26" width="46" height="31" style="color:var(--t3)"/><use href="#cap" x="164" y="26" width="46" height="31" style="color:#f2f2f0"/>
+    <use href="#cap" x="8" y="74" width="46" height="31" style="color:var(--t3)"/><use href="#cap" x="60" y="74" width="46" height="31" style="color:#f2f2f0"/>
+    <use href="#cap" x="112" y="74" width="46" height="31" style="color:var(--t1)"/><use href="#cap" x="164" y="74" width="46" height="31" style="color:var(--t2)"/>
+    <use href="#cap" x="8" y="122" width="46" height="31" style="color:var(--t2)"/><use href="#cap" x="60" y="122" width="46" height="31" style="color:var(--t1)"/>
+    <use href="#cap" x="112" y="122" width="46" height="31" style="color:#f2f2f0"/><use href="#cap" x="164" y="122" width="46" height="31" style="color:var(--t3)"/>
   </svg><svg class="fx folds" viewBox="0 0 220 262" fill="none">
     <rect x="0" y="0" width="7" height="256" fill="#6d4b31"/><rect x="213" y="0" width="7" height="256" fill="#6d4b31"/>
     <rect x="7" y="0" width="206" height="256" fill="rgba(10,11,14,.35)"/>
     <g>
-      <use href="#fold" x="14" y="12" width="90" height="20.6" style="color:#f6b98d"/><use href="#fold" x="14" y="32" width="90" height="20.6" style="color:#1b1f26"/>
-      <use href="#fold" x="14" y="52" width="90" height="20.6" style="color:#4f93c7"/><use href="#fold" x="14" y="68" width="90" height="20.6" style="color:#f2f2f0"/>
-      <use href="#fold" x="114" y="32" width="90" height="20.6" style="color:#1b1f26"/><use href="#fold" x="114" y="52" width="90" height="20.6" style="color:#f6b98d"/><use href="#fold" x="114" y="68" width="90" height="20.6" style="color:#4f93c7"/>
+      <use href="#fold" x="14" y="12" width="90" height="20.6" style="color:var(--t1)"/><use href="#fold" x="14" y="32" width="90" height="20.6" style="color:var(--t3)"/>
+      <use href="#fold" x="14" y="52" width="90" height="20.6" style="color:var(--t2)"/><use href="#fold" x="14" y="68" width="90" height="20.6" style="color:#f2f2f0"/>
+      <use href="#fold" x="114" y="32" width="90" height="20.6" style="color:var(--t3)"/><use href="#fold" x="114" y="52" width="90" height="20.6" style="color:var(--t1)"/><use href="#fold" x="114" y="68" width="90" height="20.6" style="color:var(--t2)"/>
       <rect x="4" y="88" width="212" height="8" rx="2" fill="url(#wood)"/>
-      <use href="#fold" x="14" y="112" width="90" height="20.6" style="color:#4f93c7"/><use href="#fold" x="14" y="130" width="90" height="20.6" style="color:#f2f2f0"/><use href="#fold" x="14" y="148" width="90" height="20.6" style="color:#1b1f26"/>
-      <use href="#fold" x="114" y="94" width="90" height="20.6" style="color:#f2f2f0"/><use href="#fold" x="114" y="112" width="90" height="20.6" style="color:#1b1f26"/><use href="#fold" x="114" y="130" width="90" height="20.6" style="color:#f6b98d"/><use href="#fold" x="114" y="148" width="90" height="20.6" style="color:#4f93c7"/>
+      <use href="#fold" x="14" y="112" width="90" height="20.6" style="color:var(--t2)"/><use href="#fold" x="14" y="130" width="90" height="20.6" style="color:#f2f2f0"/><use href="#fold" x="14" y="148" width="90" height="20.6" style="color:var(--t3)"/>
+      <use href="#fold" x="114" y="94" width="90" height="20.6" style="color:#f2f2f0"/><use href="#fold" x="114" y="112" width="90" height="20.6" style="color:var(--t3)"/><use href="#fold" x="114" y="130" width="90" height="20.6" style="color:var(--t1)"/><use href="#fold" x="114" y="148" width="90" height="20.6" style="color:var(--t2)"/>
       <rect x="4" y="168" width="212" height="8" rx="2" fill="url(#wood)"/>
-      <use href="#fold" x="14" y="172" width="90" height="20.6" style="color:#f6b98d"/><use href="#fold" x="14" y="190" width="90" height="20.6" style="color:#1b1f26"/><use href="#fold" x="14" y="208" width="90" height="20.6" style="color:#f2f2f0"/><use href="#fold" x="14" y="226" width="90" height="20.6" style="color:#4f93c7"/>
-      <use href="#fold" x="114" y="172" width="90" height="20.6" style="color:#1b1f26"/><use href="#fold" x="114" y="190" width="90" height="20.6" style="color:#4f93c7"/><use href="#fold" x="114" y="208" width="90" height="20.6" style="color:#f6b98d"/><use href="#fold" x="114" y="226" width="90" height="20.6" style="color:#f2f2f0"/>
+      <use href="#fold" x="14" y="172" width="90" height="20.6" style="color:var(--t1)"/><use href="#fold" x="14" y="190" width="90" height="20.6" style="color:var(--t3)"/><use href="#fold" x="14" y="208" width="90" height="20.6" style="color:#f2f2f0"/><use href="#fold" x="14" y="226" width="90" height="20.6" style="color:var(--t2)"/>
+      <use href="#fold" x="114" y="172" width="90" height="20.6" style="color:var(--t3)"/><use href="#fold" x="114" y="190" width="90" height="20.6" style="color:var(--t2)"/><use href="#fold" x="114" y="208" width="90" height="20.6" style="color:var(--t1)"/><use href="#fold" x="114" y="226" width="90" height="20.6" style="color:#f2f2f0"/>
       <rect x="4" y="248" width="212" height="8" rx="2" fill="url(#wood)"/>
     </g>
   </svg></aside>
@@ -253,21 +280,21 @@ body.open .glow{opacity:.32}
       <aside class="side-col"><div class="trophy champ" id="t-champ"><div class="cups"><svg viewBox="0 0 64 80" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6a12"/><stop offset=".4" stop-color="#ffeaa6"/><stop offset="1" stop-color="#a87618"/></linearGradient></defs><circle cx="32" cy="20" r="18" fill="url(#gold)"/><path d="M14 20h36M32 2v36M20 7c9 7 9 19 0 26M44 7c-9 7-9 19 0 26" fill="none" stroke="#7a520c" stroke-width="1.6"/><path d="M22 36h20l-5 28H27z" fill="url(#gold)"/><path d="M19 62h26v6H19z" fill="url(#gold)"/><rect x="14" y="68" width="36" height="10" rx="2" fill="#30343c"/></svg></div><span>WNBA Champions</span><em></em></div><svg class="fx niche" viewBox="0 0 220 170" fill="none">
     <rect x="0" y="0" width="220" height="170" rx="4" fill="#12141a" stroke="rgba(255,255,255,.2)"/>
     <rect x="0" y="0" width="220" height="170" rx="4" fill="url(#nglow)"/>
-    <use href="#shoe" x="14" y="24" width="86" height="43" style="color:#f6b98d"/><use href="#shoe" x="120" y="24" width="86" height="43" style="color:#4f93c7"/>
+    <use href="#shoe" x="14" y="24" width="86" height="43" style="color:var(--t1)"/><use href="#shoe" x="120" y="24" width="86" height="43" style="color:var(--t2)"/>
     <rect x="6" y="68" width="208" height="8" rx="2" fill="url(#wood)"/>
-    <use href="#shoe" x="14" y="98" width="86" height="43" style="color:#1b1f26"/><use href="#shoe" x="120" y="98" width="86" height="43" style="color:#d8d9de"/>
+    <use href="#shoe" x="14" y="98" width="86" height="43" style="color:var(--t3)"/><use href="#shoe" x="120" y="98" width="86" height="43" style="color:var(--t4)"/>
     <rect x="6" y="142" width="208" height="8" rx="2" fill="url(#wood)"/>
   </svg><svg class="fx counter" viewBox="0 0 260 150" fill="none">
     <rect x="12" y="70" width="236" height="78" rx="2" fill="#14161b"/>
     <rect x="12" y="70" width="236" height="78" rx="2" fill="url(#wood)" opacity=".18"/>
-    <rect x="12" y="104" width="236" height="3" fill="#f6b98d" opacity=".85"/>
+    <rect x="12" y="104" width="236" height="3" style="fill:var(--t1)" opacity=".85"/>
     <rect x="0" y="62" width="260" height="12" rx="2" fill="#ebe8e1"/>
-    <rect x="152" y="32" width="58" height="30" rx="3" fill="#23262d"/><rect x="158" y="36" width="46" height="15" rx="1.5" fill="#f6d2b0"/>
+    <rect x="152" y="32" width="58" height="30" rx="3" fill="#23262d"/><rect x="158" y="36" width="46" height="15" rx="1.5" style="fill:var(--t4)"/>
     <rect x="158" y="54" width="8" height="4" fill="#555b66"/><rect x="170" y="54" width="8" height="4" fill="#555b66"/><rect x="182" y="54" width="8" height="4" fill="#555b66"/><rect x="194" y="54" width="8" height="4" fill="#555b66"/>
-    <rect x="118" y="48" width="20" height="14" rx="2" fill="#2f333b"/><rect x="122" y="51" width="12" height="5" fill="#4f93c7"/>
-    <rect x="34" y="20" width="40" height="42" fill="#f6b98d"/><path d="M44 20C44 8 64 8 64 20" stroke="#8a6240" stroke-width="2.4"/><rect x="34" y="20" width="40" height="5" fill="rgba(0,0,0,.18)"/>
-    <rect x="82" y="30" width="30" height="32" fill="#1b1f26"/><path d="M90 30C90 21 104 21 104 30" stroke="#f6b98d" stroke-width="2"/><rect x="82" y="44" width="30" height="2.4" fill="#f6b98d"/>
-    <rect x="218" y="38" width="22" height="24" fill="#4f93c7"/><path d="M224 38C224 31 234 31 234 38" stroke="#27557c" stroke-width="2"/>
+    <rect x="118" y="48" width="20" height="14" rx="2" fill="#2f333b"/><rect x="122" y="51" width="12" height="5" style="fill:var(--t2)"/>
+    <rect x="34" y="20" width="40" height="42" style="fill:var(--t1)"/><path d="M44 20C44 8 64 8 64 20" stroke="#8a6240" stroke-width="2.4"/><rect x="34" y="20" width="40" height="5" fill="rgba(0,0,0,.18)"/>
+    <rect x="82" y="30" width="30" height="32" style="fill:var(--t3)"/><path d="M90 30C90 21 104 21 104 30" style="stroke:var(--t1)" stroke-width="2"/><rect x="82" y="44" width="30" height="2.4" style="fill:var(--t1)"/>
+    <rect x="218" y="38" width="22" height="24" style="fill:var(--t2)"/><path d="M224 38C224 31 234 31 234 38" style="stroke:var(--t3)" stroke-width="2"/>
   </svg></aside>
     </div>
   </div>
@@ -339,6 +366,37 @@ const TEAMS=[
  {"id":"portland-fire","ar":0.517,"conf":"west","title":"Portland Fire","color":"#e62e2e","glow":"235,60,60","lining":"#0b0b0c","num":["#e0f1f8","#c0102f",null,"rose"],"name":["#e0f1f8",null,null,"barlow"],"at":{"front":{"F":[161,569,432,748]},"back":{"B":[116,198,475,440],"N":[154,495,424,586]}},"players":"0 LEITE, 1 FEAGIN, 2 HARRISON, 3 BARKER, 6 CARLETON, 7 OBLAK, 8 OKONKWO, 13 PUOCH, 15 GEISELSODER, 17 DILEO, 20 BUHNER, 21 ENGSTLER, 24 OSBORNE, 25 WILLIAMS, 44 SAMUELSON, 77 WINTERBURN","rings":[],"cup":[]},
  {"id":"seattle-storm","ar":0.5,"conf":"west","title":"Seattle Storm","color":"#8de64a","glow":"120,224,80","lining":"#15181a","num":["#8fe84f",null,null,"chakra"],"name":["#8fe84f",null,null,"barlow"],"at":{"front":{"F":[185,412,389,572]},"back":{"B":[113,250,463,550],"N":[156,598,452,689]}},"players":"2 HIEDEMAN, 3 THIERRY, 4 JOHNSON, 4 SHERROD, 5 MELBOURNE, 7 COOKE, 11 FAM, 13 MAGBEGOR, 14 MALONGA, 22 MAIR, 23 HORSTON, 31 DOLSON, 33 SAMUELSON, 54 HOLMES","rings":[2004,2010,2018,2020],"cup":[2021]}
 ];
+/* ===== TEAM COLOURS =====
+   main: used on most items, strongest first.   extra: used on only a few items.   glow: team name lights */
+const THEME={
+  'atlanta-dream':{main:['#e31837','#6cb4e4','#4a4f57'],extra:['#ffffff','#c5c9cf'],glow:'#e31837'},
+  'chicago-sky':{main:['#5eb6e4','#ffd100','#0b0b0d'],extra:['#ffffff'],glow:'#5eb6e4'},
+  'indiana-fever':{main:['#0a2f6b','#c8102e','#ffc72c'],extra:['#ffffff'],glow:'#ffc72c'},
+  'new-york-liberty':{main:['#6eceb2','#0b0b0d','#ff671f'],extra:['#ffffff'],glow:'#6eceb2'},
+  'toronto-tempo':{main:['#7a1f3d','#8fc3ea','#58122a'],extra:[],glow:'#8fc3ea'},
+  'washington-mystics':{main:['#0c2a56','#c8102e','#8d929a'],extra:['#ffffff'],glow:'#c8102e'},
+  'dallas-wings':{main:['#c4d600','#0c2340','#1d55d6'],extra:['#00b8de','#ffffff'],glow:'#c4d600'},
+  'golden-state-valkyries':{main:['#b095e0','#0b0b0d','#ffffff'],extra:['#cfa84e'],glow:'#b095e0'},
+  'las-vegas-aces':{main:['#0b0b0d','#b9bdc4','#ffffff'],extra:[],glow:'#b9bdc4'},
+  'los-angeles-sparks':{main:['#5c2d91','#fdb927','#ffffff'],extra:['#00a9a5'],glow:'#fdb927'},
+  'minnesota-lynx':{main:['#2a6ebb','#0c2340','#78be20'],extra:['#a7adb5','#f4f9fc'],glow:'#78be20'},
+  'phoenix-mercury':{main:['#3b1a78','#8f3ff0','#f26a21'],extra:['#ffffff','#0b0b0d','#c9ccd1'],glow:'#f26a21'},
+  'portland-fire':{main:['#e0241b','#6b3f2a','#79bfe6'],extra:['#f5a3c0'],glow:'#e0241b'},
+  'seattle-storm':{main:['#14583a','#78d64b','#fee11a'],extra:['#ffffff'],glow:'#78d64b'}
+};
+/* which colour each item gets: 0,1,2 = main colours, 'x' = extra colour */
+const MIX={cap:[0,1,2,'x',1,0,'x',2,2,0,1,0],fold:[0,1,0,2,1,0,2,'x',1,0,2],shoe:[0,1,2,0]};
+function paint(id){
+  const t=THEME[id],T=$('team');
+  [t.main[0],t.main[1],t.main[2],t.extra[0]||t.main[0],t.glow].forEach((c,i)=>T.style.setProperty('--t'+(i+1),c));
+  Object.keys(MIX).forEach(kind=>{
+    let x=0;
+    T.querySelectorAll('.fx use[href="#'+kind+'"]').forEach((el,i)=>{
+      const m=MIX[kind][i%MIX[kind].length];
+      el.style.color=m==='x'?(t.extra.length?t.extra[x++%t.extra.length]:t.main[0]):t.main[m];
+    });
+  });
+}
 const CONF={east:'Eastern Conference',west:'Western Conference'};
 const FIRST='west';   // this file opens on Western
 /* ================================================================ */
@@ -426,6 +484,7 @@ function turnBack(except){items.forEach(b=>{if(b!==except)b.classList.remove('on
 let team=null,visit=0,items=[],shape='';
 function openTeam(t){
   team=t;const my=++visit;shape='';
+  paint(t.id);
   $('sub').textContent=t.title.toUpperCase();trophy('cup',t.cup);trophy('champ',t.rings,t.ringNote);$('team').style.setProperty('--glow',t.glow);$('rack').replaceChildren();$('team').scrollTop=0;
   items=t.list.map((p,i)=>{
     const b=document.createElement('button');b.className='item';b.innerHTML=HOOK+'<div class="turn">'+ARMS+'<div class="shirt"></div></div>';
@@ -457,17 +516,27 @@ function trophy(id,years,note){   // one trophy for every title, with its year u
 function fit(){
   if(!team)return;
   const rack=$('rack'),T=$('team'),n=items.length,ar=team.ar,W=T.clientWidth,H=T.clientHeight;
+  const phone=W<600;T.classList.toggle('phone',phone);
   const side=Math.round(Math.max(66,Math.min(300,W*(W<600?.19:.17))));   // room for the accessories
   T.querySelector('.main').style.setProperty('--side',side+'px');
   const room=W-2*side-8,K=.46,g=0;                                      // K: space each side-on jersey takes
   const widthFor=cols=>(room-12)/(cols+1/K-1)/K;                         // jersey width when turned to the front
   const least=H<520?46:80;
   let rows=1;while(rows<3&&widthFor(Math.ceil(n/rows))<least)rows++;
+  if(phone)rows=n>5?2:1;
   const cols=Math.ceil(n/rows);
   const tall=(H*.84-70)/rows;
   const byHeight=(tall-24)/(1/ar*1.07+.15);
   const w=Math.floor(Math.min(widthFor(cols),Math.max(byHeight,Math.min(H<520?58:92,widthFor(cols))),200));
+  if(phone){                                            // jerseys close together on 2 rails
+    const s=Math.floor((room-20)/cols),big=Math.floor(Math.min(s*2.9,(H-190)/2*ar,110)),pd=Math.max(8,Math.floor((room-cols*s)/2));
+    setRack(big,Math.min(s,Math.floor(big*K)),pd,rows,g);return;
+  }
   const slot=Math.floor(w*K),pad=Math.max(6,Math.floor(Math.min((w-slot)/2+6,(room-cols*slot)/2)));
+  setRack(w,slot,pad,rows,g);
+}
+function setRack(w,slot,pad,rows,g){
+  const rack=$('rack'),n=items.length,ar=team.ar;
   rack.style.setProperty('--w',w+'px');rack.style.setProperty('--slot',slot+'px');rack.style.setProperty('--h',Math.round(w/ar)+'px');rack.style.setProperty('--g',g+'px');
   rack.style.setProperty('--pad',pad+'px');rack.style.setProperty('--rod',Math.max(4,Math.min(10,w*.065))+'px');
   if(shape!==team.id+rows){
